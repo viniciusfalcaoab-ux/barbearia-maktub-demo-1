@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Maktub | Muito Além do Corte em Embu-Guaçu</title>
+    <meta name="description" content="Barbearia Maktub em Embu-Guaçu - SP. Cortes masculinos, barba tradicional com toalha quente, química, atendimento infantil e infantil afro. Nota 5.0 no Google.">
+    <meta name="keywords" content="Barbearia Embu Guaçu, Corte de cabelo masculino, Barba com navalha, Barbearia Maktub, Degradê, Penteados Afro">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Barbearia Maktub - Muito Além do Corte">
+    <meta property="og:description" content="A melhor experiência em corte e barba em Embu-Guaçu. Atendimento por ordem de chegada!">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts & FontAwesome CDN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #c5a059;
+            --primary-hover: #e0b86c;
+            --bg-dark: #0d0d0d;
+            --bg-card: #171717;
+            --bg-card-hover: #222222;
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --border-color: #2a2a2a;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #fff);
+            width: 0%;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* Layout Page System */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding-top: 100px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.2);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border-color: var(--border-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--text-light);
+            color: #000;
+            border-color: var(--text-light);
+        }
+
+        .btn-back {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 140px 5% 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.95)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=1600') center/cover no-repeat;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(197, 160, 89, 0.15);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero-badge .rating {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .hero-badge .stars {
+            color: #ffb400;
+            margin: 10px 0;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section Commons */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        /* Cards & Grids */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Service Tags Filter */
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tag-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .tag-btn:hover, .tag-btn.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Differentials */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .diff-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .diff-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .review-stars {
+            color: #ffb400;
+            font-size: 0.85rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 20px;
+            border-top-color: var(--border-color);
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: 0;
+            border-radius: 8px;
+            filter: grayscale(100%) invert(90%) contrast(120%);
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            border-top: 1px solid var(--border-color);
+            padding: 60px 5% 20px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <a class="logo" onclick="navigateTo('home')">
+            <i class="fa-solid fa-scissors"></i> MAKTUB
+        </a>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a onclick="navigateTo('home')" class="nav-link active" data-page="home">Home</a></li>
+                <li><a onclick="navigateTo('sobre')" class="nav-link" data-page="sobre">Sobre Nós</a></li>
+                <li><a onclick="navigateTo('servicos')" class="nav-link" data-page="servicos">Serviços</a></li>
+                <li><a onclick="navigateTo('avaliacoes')" class="nav-link" data-page="avaliacoes">Avaliações</a></li>
+                <li><a onclick="navigateTo('faq')" class="nav-link" data-page="faq">FAQ</a></li>
+                <li><a onclick="navigateTo('contato')" class="nav-link" data-page="contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/5511950615472?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20serviços." target="_blank" class="whatsapp-float" title="Fale pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- PAGE: HOME -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="hero-tag"><i class="fa-solid fa-star"></i> Barbearia 5.0 no Google</span>
+                <h1>MUITO ALÉM DO <span>CORTE!</span></h1>
+                <p>Estilo, tradição e os melhores cuidados para sua barba e cabelo em Embu-Guaçu. Atendimento prático, rápido e por ordem de chegada.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/5511950615472?text=Olá!%20Quero%20saber%20o%20tempo%20de%20espera%20na%20barbearia!" target="_blank" class="btn">
+                        <i class="fa-brands fa-whatsapp"></i> Falar com Atendente
+                    </a>
+                    <a onclick="navigateTo('servicos')" class="btn btn-outline">Ver Serviços</a>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <div class="rating">5.0</div>
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p>Baseado em <strong>75 avaliações</strong> reais no Google</p>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h3 class="counter" data-target="5">5.0</h3>
+                <p>Nota Máxima Google</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="75">75+</h3>
+                <p>Avaliações de Clientes</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="714">714+</h3>
+                <p>Seguidores no Instagram</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Ordem de Chegada</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <h2>Por que Escolher a Barbearia Maktub?</h2>
+                <p>Garantimos uma experiência completa e personalizada para você renovar seu visual</p>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <h4>Atendimento Dinâmico</h4>
+                    <p>Sem complicações. Sistema por ordem de chegada para atender você no seu ritmo.</p>
+                </div>
+                <div class="diff-card">
+                    <h4>Especialista Afro</h4>
+                    <p>Técnicas especializadas em cabelos cacheados, crespos e penteados afro.</p>
+                </div>
+                <div class="diff-card">
+                    <h4>Barboterapia Completa</h4>
+                    <p>Relaxamento com toalha quente e condicionamento profundo de barba.</p>
+                </div>
+                <div class="diff-card">
+                    <h4>Atendimento Infantil</h4>
+                    <p>Profissionais preparados para cortar o cabelo de crianças com paciência e cuidado.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Servicos Em Destaque -->
+        <div class="container">
+            <div class="section-header">
+                <h2>Serviços em Destaque</h2>
+                <p>Conheça alguns dos tratamentos e cortes mais procurados</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-scissors"></i></div>
+                    <h3>Corte & Degradê</h3>
+                    <p>Corte personalizado, degradê perfeito, corte militar e acabamento na tesoura ou navalha.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-ninja"></i></div>
+                    <h3>Barba com Toalha Quente</h3>
+                    <p>Barbear tradicional com toalha quente, alinhamento com navalha e hidratação profunda.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Química & Coloração</h3>
+                    <p>Coloração de cabelo e barba, alisamento e tratamentos avançados para o couro cabeludo.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a onclick="navigateTo('servicos')" class="btn btn-outline">Ver Todos os 26 Serviços</a>
+            </div>
+        </div>
+
+        <!-- Avaliacoes Resumidas -->
+        <div class="container">
+            <div class="section-header">
+                <h2>O Que Dizem Nossos Clientes</h2>
+                <p>Opiniões reais retiradas do nosso perfil oficial no Google</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">C</div>
+                        <div>
+                            <h4>Cliente Google</h4>
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Os caras são feras na arte da barba e corte de cabelo."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">C</div>
+                        <div>
+                            <h4>Cliente Google</h4>
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Barbearia muito top, prestativos e ambiente legal."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">C</div>
+                        <div>
+                            <h4>Cliente Google</h4>
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Sempre bem recebido e ótimo trabalho do pessoal."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: SOBRE -->
+    <section id="sobre" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sobre a Barbearia Maktub</h2>
+                <p>Tradição, estilo e o conceito: Muito além do corte!</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;">
+                <div>
+                    <h3 class="brand-font" style="font-size: 1.8rem; color: var(--primary); margin-bottom: 20px;">MUITO ALÉM DO CORTE!</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">A Barbearia Maktub nasceu em Embu-Guaçu com o objetivo de oferecer mais do que um simples serviço de corte ou barba: entregamos uma experiência de cuidado, autoestima e bem-estar em um ambiente acolhedor e descontraído.</p>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">Com atendimento prático por ordem de chegada de segunda a domingo, garantimos flexibilidade para sua rotina. Nossa equipe domina desde cortes clássicos na tesoura e navalha até química, alisamentos e especialização em cabelos cacheados e afro.</p>
+                    <div style="background: var(--bg-card); padding: 20px; border-left: 3px solid var(--primary); border-radius: 4px; margin-top: 20px;">
+                        <p style="font-style: italic; color: var(--text-light);">"Atendimento de excelência com nota máxima 5.0 estrelas avaliada por dezenas de clientes satisfeitos no Google."</p>
+                    </div>
+                </div>
+                <div class="card" style="text-align: center; padding: 40px;">
+                    <i class="fa-solid fa-store" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+                    <h3>Visite Nossa Barbearia</h3>
+                    <p style="margin-bottom: 20px;">R. Maria das Dores Delfim, 271 - Vila Louro, Embu-Guaçu - SP</p>
+                    <p><strong>Atendimento:</strong> Por Ordem de Chegada</p>
+                    <p><strong>Funcionamento:</strong> Aberto diariamente (Fecha às 19:30)</p>
+                </div>
+            </div>
+            <button onclick="navigateTo('home')" class="btn btn-outline btn-back"><i class="fa-solid fa-arrow-left"></i> Voltar para Home</button>
+        </div>
+    </section>
+
+    <!-- PAGE: SERVICOS -->
+    <section id="servicos" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Serviços</h2>
+                <p>Oferecemos 26 modalidades de cuidados para seu cabelo, barba e estilo</p>
+            </div>
+
+            <div class="grid-3" id="services-container">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-scissors"></i></div>
+                    <h3>Corte de Cabelo</h3>
+                    <p>Corte masculino tradicional ou moderno ajustado ao seu perfil.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Corte em Degradê</h3>
+                    <p>Sombreado limpo, preciso e perfeito para o dia a dia.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <h3>Corte Personalizado</h3>
+                    <p>Estilo exclusivo criado sob medida para o formato do seu rosto.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-cut"></i></div>
+                    <h3>Corte com Tesoura</h3>
+                    <p>Técnica tradicional para cortes com acabamento natural.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-razor"></i></div>
+                    <h3>Corte com Navalha</h3>
+                    <p>Precisão e nitidez para quem gosta de linhas marcadas.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-person"></i></div>
+                    <h3>Corte Militar / Militar Reto</h3>
+                    <p>Estilo prático, alinhado e funcional.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+                    <h3>Especialista em Penteados Afro</h3>
+                    <p>Cuidados e cortes especializados para valorizar a estrutura afro.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wind"></i></div>
+                    <h3>Cabelos Cacheados</h3>
+                    <p>Definição, corte e manutenção especializada para cachos.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-child"></i></div>
+                    <h3>Cortes Infantis & Crianças</h3>
+                    <p>Atendimento paciente e seguro para os pequenos ficarem no estilo.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-user-slash"></i></div>
+                    <h3>Raspar a Cabeça / Cabelo</h3>
+                    <p>Procedimento rápido e higiênico com acabamento perfeito.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-spray-can-sparkles"></i></div>
+                    <h3>Barba & Aparar a Barba</h3>
+                    <p>Desenho, alinhamento e redução de volume para sua barba.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-hot-tub-person"></i></div>
+                    <h3>Barbear com Toalha Quente</h3>
+                    <p>Abertura dos poros, relaxamento e deslize perfeito da navalha.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-hand-holding-droplet"></i></div>
+                    <h3>Condicionamento & Manutenção de Barba</h3>
+                    <p>Hidratação profunda para fios macios e alinhados.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Coloração & Tingimento de Barba</h3>
+                    <p>Disfarce de fios brancos e uniformização da cor.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-fill-drip"></i></div>
+                    <h3>Coloração de Cabelo</h3>
+                    <p>Mudança de tom, platinado ou cobertura de brancos.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-align-left"></i></div>
+                    <h3>Alisamentos de Cabelo</h3>
+                    <p>Redução de volume e controle dos fios com segurança.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-spa"></i></div>
+                    <h3>Tratamento Capilar & Couro Cabeludo</h3>
+                    <p>Limpeza profunda, revitalização e saúde dos fios.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-shower"></i></div>
+                    <h3>Shampoo e Condicionador</h3>
+                    <p>Lavagem especial antes ou após o corte com produtos premium.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-moon"></i></div>
+                    <h3>Serviço Noturno</h3>
+                    <p>Atendimento diferenciado para quem precisa de horários flexíveis.</p>
+                </div>
+            </div>
+
+            <button onclick="navigateTo('home')" class="btn btn-outline btn-back"><i class="fa-solid fa-arrow-left"></i> Voltar para Home</button>
+        </div>
+    </section>
+
+    <!-- PAGE: AVALIACOES -->
+    <section id="avaliacoes" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Avaliações de Clientes</h2>
+                <p>Nossa reputação é construída no dia a dia com excelência no atendimento</p>
+            </div>
+
+            <div style="background: var(--bg-card); padding: 40px; border-radius: 8px; border: 1px solid var(--border-color); text-align: center; margin-bottom: 40px;">
+                <h3 class="brand-font" style="font-size: 3rem; color: var(--primary);">5.0 / 5.0</h3>
+                <div style="color: #ffb400; font-size: 1.5rem; margin: 10px 0;">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p style="color: var(--text-muted);">Com base em <strong>75 avaliações confirmadas</strong> no Google Meu Negócio</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4>Cliente Satisfeito</h4>
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Os caras sao feras na arte da barba e corte de cabelo."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4>Cliente Local</h4>
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Barbearia muito top, prestativos e ambiente legal ."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar"><i class="fa-solid fa-user"></i></div>
+                        <div>
+                            <h4>Cliente Frequente</h4>
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Sempre bem recebido e ótimo trabalho do pessoal"</p>
+                </div>
+            </div>
+
+            <button onclick="navigateTo('home')" class="btn btn-outline btn-back"><i class="fa-solid fa-arrow-left"></i> Voltar para Home</button>
+        </div>
+    </section>
+
+    <!-- PAGE: FAQ -->
+    <section id="faq" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dúvidas Frequentes</h2>
+                <p>Tire suas dúvidas sobre o atendimento da Barbearia Maktub</p>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Preciso agendar horário?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Não! Nosso atendimento é realizado por <strong>ORDEM DE CHEGADA</strong>, garantindo praticidade para você vir no momento em que tiver disponibilidade.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quais os dias de funcionamento?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Atendemos de Segunda a Domingo, encerrando as atividades às 19:30.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Vocês atendem crianças?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Possuímos serviços específicos de corte infantil, com atendimento paciente e adequado para crianças.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Fazem barba com toalha quente?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Nosso serviço de barbearia inclui o ritual tradicional de toalha quente, alinhamento com navalha e hidratação para a barba.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Fazem química e coloração?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Realizamos coloração para cabelo e barba, alisamentos e tratamentos capilares profundos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="navigateTo('home')" class="btn btn-outline btn-back"><i class="fa-solid fa-arrow-left"></i> Voltar para Home</button>
+        </div>
+    </section>
+
+    <!-- PAGE: CONTATO -->
+    <section id="contato" class="page-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Onde Estamos</h2>
+                <p>Venha nos visitar ou entre em contato direto pelo WhatsApp</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info-list">
+                    <div class="contact-info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Endereço</h4>
+                            <p>R. Maria das Dores Delfim, 271 - Vila Louro, Embu-Guaçu - SP, 06900-085</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Telefone / WhatsApp</h4>
+                            <p>(11) 95061-5472</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Domingo: Aberto até 19:30</p>
+                            <p><small style="color: var(--primary);">*Atendimento por Ordem de Chegada</small></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <i class="fa-brands fa-instagram"></i>
+                        <div>
+                            <h4>Instagram Oficial</h4>
+                            <p>@barbearia.maktubb (714+ seguidores)</p>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5511950615472?text=Olá!%20Como%20faço%20para%20chegar%20na%20barbearia?" target="_blank" class="btn">
+                        <i class="fa-brands fa-whatsapp"></i> Conversar pelo WhatsApp
+                    </a>
+                </div>
+
+                <div>
+                    <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.089851722883!2d-46.81235!3d-23.833!2m3!1f0!f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ceb387e671ed87%3A0x1d36d2c4cf27f05c!2sR.%20Maria%20das%20Dores%20Delfim%2C%20271%20-%20Vila%20Louro%2C%20Embu-Gua%C3%A7u%20-%20SP%2C%2006900-085!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <button onclick="navigateTo('home')" class="btn btn-outline btn-back"><i class="fa-solid fa-arrow-left"></i> Voltar para Home</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a class="logo" style="margin-bottom: 15px;" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-scissors"></i> MAKTUB
+                </a>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Muito além do corte! Estilo, alta performance e tradição no atendimento em Embu-Guaçu.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul class="footer-links">
+                    <li><a onclick="navigateTo('home')">Home</a></li>
+                    <li><a onclick="navigateTo('sobre')">Sobre Nós</a></li>
+                    <li><a onclick="navigateTo('servicos')">Serviços</a></li>
+                    <li><a onclick="navigateTo('avaliacoes')">Avaliações</a></li>
+                    <li><a onclick="navigateTo('faq')">FAQ</a></li>
+                    <li><a onclick="navigateTo('contato')">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato rápido</h4>
+                <p style="color: var(--text-muted); margin-bottom: 10px;"><i class="fa-solid fa-phone" style="color: var(--primary);"></i> (11) 95061-5472</p>
+                <p style="color: var(--text-muted); margin-bottom: 15px;"><i class="fa-solid fa-location-dot" style="color: var(--primary);"></i> Vila Louro, Embu-Guaçu - SP</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/barbearia.maktubb/" target="_blank" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/5511950615472" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; Barbearia Maktub. Todos os direitos reservados. Vila Louro, Embu-Guaçu - SP.</p>
+        </div>
+    </footer>
+
+    <script>
+        // SPA Navigation System
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Close Mobile Menu if open
+            const navList = document.getElementById('nav-list');
+            if (navList.classList.contains('active')) {
+                navList.classList.remove('active');
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progress-bar').style.width = scrolled + '%';
+        });
+
+        // Counters Animation
+        const counters = document.querySelectorAll('.counter');
+        let animated = false;
+
+        window.addEventListener('scroll', () => {
+            if (!animated) {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    let count = 0;
+                    const speed = target / 50;
+
+                    const updateCount = () => {
+                        count += speed;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count) + (counter.innerText.includes('+') ? '+' : '');
+                            setTimeout(updateCount, 30);
+                        } else {
+                            counter.innerText = target + (target > 10 ? '+' : '.0');
+                        }
+                    };
+                    updateCount();
+                });
+                animated = true;
+            }
+        });
+    </script>
+</body>
+</html>
